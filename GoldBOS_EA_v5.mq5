@@ -1,0 +1,1 @@
+file:///mnt/archil/buffy/work/GoldBOS/GoldBOS_EA_v5.mq5
