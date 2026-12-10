@@ -1,0 +1,21 @@
+name: build-v6-run
+on:
+  push:
+    branches: [ main ]
+permissions:
+  contents: write
+jobs:
+  build:
+    if: contains(github.event.head_commit.message, 'build-v6-run')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build v6 from v5
+        run: python3 tools/make_v6.py
+      - name: Commit v6
+        run: |
+          git config user.name "behroozsarahmand-ux"
+          git config user.email "behroozsarahmand@gmail.com"
+          git add GoldBOS_EA_v6.mq5
+          git commit -m "GoldBOS EA v6: Persian panel and Persian input names"
+          git push
